@@ -1,6 +1,20 @@
 {
   "image": "lscr.io/linuxserver/msedge:latest",
-  "runArgs": ["--security-opt=seccomp=unconfined", "--shm-size=1gb"],
+  "runArgs": [
+    "--security-opt",
+    "seccomp=unconfined",
+    "--shm-size=1gb"
+  ],
   "forwardPorts":,
-  "postStartCommand": "python3 -m http.server 8080 --directory /workspaces/maxswork3421 &"
+  "portsAttributes": {
+    "3000": {
+      "label": "Edge Desktop",
+      "onAutoForward": "notify"
+    },
+    "8080": {
+      "label": "Web Wrapper",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postStartCommand": "apt-get update && apt-get install -y python3 && nohup python3 -m http.server 8080 --directory /workspaces/maxswork3421 >/dev/null 2>&1 &"
 }
