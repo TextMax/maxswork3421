@@ -1,20 +1,17 @@
 {
-  "image": "lscr.io/linuxserver/msedge:latest",
-  "runArgs": [
-    "--security-opt",
-    "seccomp=unconfined",
-    "--shm-size=1gb"
-  ],
+  "image": "://microsoft.com",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
   "forwardPorts":,
   "portsAttributes": {
     "3000": {
       "label": "Edge Desktop",
-      "onAutoForward": "notify"
+      "visibility": "public"
     },
     "8080": {
-      "label": "Web Wrapper",
-      "onAutoForward": "openBrowser"
+      "label": "Web Wrapper"
     }
   },
-  "postStartCommand": "apt-get update && apt-get install -y python3 && nohup python3 -m http.server 8080 --directory /workspaces/maxswork3421 >/dev/null 2>&1 &"
+  "postStartCommand": "docker run -d --name=msedge --security-opt seccomp=unconfined -p 3000:3000 --shm-size=1gb lscr.io/linuxserver/msedge:latest && nohup python3 -m http.server 8080 --directory /workspaces/maxswork3421 >/dev/null 2>&1 &"
 }
