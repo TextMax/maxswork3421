@@ -1,0 +1,6 @@
+{
+  "image": "lscr.io/linuxserver/msedge:latest",
+  "runArgs": ["--security-opt=seccomp=unconfined", "--shm-size=1gb"],
+  "forwardPorts":,
+  "postStartCommand": "python3 -m http.server 8080 --directory /workspaces/maxswork3421 &"
+}
